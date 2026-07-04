@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plava Frajla — Restoran vojvođanske kuhinje, Novi Sad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@500;600;700&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1c130d;
+    --bg-2:#140d08;
+    --white:#faf4ea;
+    --ink:#1c130d;
+    --rust:#a13d2b;
+    --rust-dark:#7e2e20;
+    --gold:#c99a3f;
+    --gold-dark:#a67d2f;
+    --text-light:#f2e9db;
+    --text-muted:#b3a48f;
+    --text-muted-dark:#6b5f4d;
+    --border-dim:rgba(255,255,255,0.09);
+    --radius:6px;
+    --font-display:'Domine', serif;
+    --font-body:'Mulish', sans-serif;
+    --max:1240px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--font-body);background:var(--bg);color:var(--text-light);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px;}
+  h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;letter-spacing:0.001em;line-height:1.15;}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-body);font-size:12.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:16px;}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--gold);display:inline-block;}
+  .section-title{font-size:clamp(28px,4.2vw,42px);margin-bottom:16px;}
+  .section-head{max-width:620px;margin-bottom:44px;}
+  .section-head p{color:var(--text-muted);font-size:16.5px;max-width:540px;}
+  section{padding:72px 0;}
+  @media(min-width:1024px){ section{padding:100px 0;} }
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border-radius:999px;font-family:var(--font-body);font-weight:700;font-size:15px;letter-spacing:0.01em;border:1.5px solid transparent;cursor:pointer;transition:all .18s ease;}
+  .btn-primary{background:var(--rust);color:#fff;}
+  .btn-primary:hover{background:var(--rust-dark);}
+  .btn-ghost{border-color:rgba(255,255,255,0.35);color:var(--text-light);background:transparent;}
+  .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,0.06);}
+  .btn-block{width:100%;}
+
+  header{position:fixed;top:0;left:0;right:0;height:68px;z-index:100;background:rgba(20,13,8,0.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border-dim);}
+  header .wrap{height:68px;display:flex;align-items:center;justify-content:space-between;}
+  .brand{font-family:var(--font-display);font-size:22px;color:var(--text-light);}
+  .brand span{color:var(--gold);}
+  .nav-links{display:none;gap:28px;align-items:center;}
+  .nav-links a{font-family:var(--font-body);font-size:14.5px;letter-spacing:0.03em;text-transform:uppercase;font-weight:700;color:var(--text-light);opacity:0.85;}
+  .nav-links a:hover{opacity:1;color:var(--gold);}
+  .nav-cta{display:none;}
+  @media(min-width:768px){ .nav-links{display:flex;} .nav-cta{display:inline-flex;} .hamburger{display:none;} }
+  .hamburger{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;cursor:pointer;}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--text-light);position:relative;transition:all .2s ease;}
+  .hamburger span::before,.hamburger span::after{content:"";position:absolute;left:0;width:22px;height:2px;background:var(--text-light);transition:all .2s ease;}
+  .hamburger span::before{top:-7px;} .hamburger span::after{top:7px;}
+  .hamburger.open span{background:transparent;}
+  .hamburger.open span::before{transform:rotate(45deg);top:0;}
+  .hamburger.open span::after{transform:rotate(-45deg);top:0;}
+
+  .drawer{position:fixed;top:68px;left:0;right:0;background:var(--bg-2);border-bottom:1px solid var(--border-dim);max-height:0;overflow:hidden;transition:max-height .25s ease;z-index:99;}
+  .drawer.open{max-height:460px;}
+  .drawer .wrap{display:flex;flex-direction:column;padding:16px 20px 24px;gap:4px;}
+  .drawer a{padding:14px 4px;font-family:var(--font-display);font-size:19px;border-bottom:1px solid var(--border-dim);min-height:44px;display:flex;align-items:center;}
+  .drawer .drawer-phone{color:var(--gold);}
+
+  .hero{position:relative;min-height:660px;display:flex;align-items:flex-end;background:url('https://images.unsplash.com/photo-1670819917685-f1040e76b9b7?w=1600&q=80') center/cover no-repeat;padding-top:68px;}
+  @media(min-width:768px){ .hero{min-height:96svh;} }
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(20,13,8,0.55) 0%, rgba(20,13,8,0.85) 48%, #140d08 100%),linear-gradient(90deg, rgba(20,13,8,0.72) 0%, rgba(20,13,8,0.2) 60%);}
+  .hero-content{position:relative;z-index:2;padding-bottom:60px;width:100%;}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid rgba(255,255,255,0.25);border-radius:999px;font-size:13px;letter-spacing:0.04em;color:var(--text-light);margin-bottom:24px;background:rgba(255,255,255,0.05);}
+  .hero h1{font-style:italic;font-size:clamp(30px,6vw,56px);color:#fff;max-width:700px;margin-bottom:22px;font-weight:600;}
+  .hero h1 span{color:var(--gold);font-style:normal;}
+  .hero p.sub{font-size:clamp(16px,2vw,18.5px);color:rgba(242,233,219,0.88);max-width:540px;margin-bottom:28px;}
+  .trust-row{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:34px;}
+  .trust-row span{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-light);font-weight:500;}
+  .trust-row span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block;}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;}
+
+  .menu{background:var(--white);color:var(--ink);}
+  .menu .eyebrow{color:var(--rust-dark);}
+  .menu .eyebrow::before{background:var(--rust-dark);}
+  .menu .section-head p{color:#6b5f4d;}
+  .menu-grid{display:grid;grid-template-columns:1fr;gap:20px;}
+  @media(min-width:768px){ .menu-grid{grid-template-columns:repeat(2,1fr);} }
+  @media(min-width:1024px){ .menu-grid{grid-template-columns:repeat(3,1fr);} }
+  .menu-card{background:var(--ink);color:var(--text-light);border-radius:var(--radius);padding:26px 24px;border:1px solid rgba(0,0,0,0.06);}
+  .menu-card h3{font-size:19px;margin-bottom:16px;color:var(--gold);border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:12px;}
+  .menu-line{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;padding:7px 0;color:var(--text-light);}
+  .menu-line .price{color:var(--gold);font-weight:700;white-space:nowrap;}
+  .menu-cta{margin-top:36px;text-align:center;}
+
+  .why{background:var(--bg);}
+  .grid-benefits{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;}
+  @media(min-width:1024px){ .grid-benefits{grid-template-columns:repeat(3,1fr);} }
+  .benefit{border-top:3px solid var(--gold);padding-top:16px;}
+  .benefit h3{font-size:20px;margin-bottom:8px;color:#fff;}
+  .benefit p{font-size:14px;color:var(--text-muted);}
+
+  .visit{background:var(--bg-2);}
+  .visit-card{background:#1f150e;border:1px solid var(--border-dim);border-radius:var(--radius);padding:40px 30px;text-align:center;}
+  .visit-card .pin{font-size:32px;margin-bottom:14px;}
+  .visit-card h3{font-size:24px;color:#fff;margin-bottom:8px;}
+  .visit-card .addr{color:var(--text-muted);font-size:15px;margin-bottom:26px;}
+  .hours-table{max-width:360px;margin:0 auto 26px;text-align:left;}
+  .hours-table div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:14.5px;}
+  .hours-table div span:first-child{color:var(--text-muted);}
+  .hours-table div span:last-child{color:#fff;font-weight:600;}
+  .social-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+  .social-row a{border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:9px 20px;font-size:13.5px;font-weight:700;letter-spacing:0.02em;}
+  .social-row a:hover{background:var(--gold);color:#1c130d;}
+
+  .testimonials{background:var(--white);color:var(--ink);}
+  .testimonials .eyebrow{color:var(--rust-dark);}
+  .testimonials .eyebrow::before{background:var(--rust-dark);}
+  .testimonials .section-head p{color:#6b5f4d;}
+  .grid-3{display:grid;grid-template-columns:1fr;gap:20px;}
+  @media(min-width:1024px){ .grid-3{grid-template-columns:repeat(3,1fr);} }
+  .review-card{border-left:4px solid var(--rust);background:#f2ece0;border-radius:var(--radius);padding:26px 22px;}
+  .stars{color:var(--rust-dark);font-size:16px;margin-bottom:14px;letter-spacing:2px;}
+  .review-card blockquote{font-style:italic;font-size:15.5px;margin-bottom:20px;color:#241a10;font-family:var(--font-display);}
+  .reviewer{display:flex;align-items:center;gap:12px;}
+  .avatar{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;flex-shrink:0;}
+  .reviewer .name{font-weight:700;font-size:14px;}
+  .reviewer .role{font-size:12.5px;color:#6b5f4d;}
+  .note-disclosure{margin-top:28px;font-size:13px;color:#6b5f4d;}
+
+  .blog{background:var(--white);color:var(--ink);}
+  .blog .eyebrow{color:var(--rust-dark);}
+  .blog .eyebrow::before{background:var(--rust-dark);}
+  .blog .section-head p{color:#6b5f4d;}
+  .blog-card{background:#f2ece0;border-radius:var(--radius);padding:24px 22px;display:flex;flex-direction:column;height:100%;}
+  .blog-tag{display:inline-block;background:var(--rust);color:#fff;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:14px;align-self:flex-start;}
+  .blog-card h3{font-size:19px;margin-bottom:10px;}
+  .blog-card p{font-size:14px;color:#6b5f4d;margin-bottom:16px;flex-grow:1;}
+  .blog-card .read-more{font-weight:700;color:var(--rust-dark);font-size:14px;}
+
+  .faq{background:var(--bg);}
+  .faq-item{border-bottom:1px solid var(--border-dim);}
+  .faq-q{width:100%;text-align:left;background:transparent;border:none;color:var(--text-light);padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;font-family:var(--font-display);font-size:19px;min-height:44px;}
+  .faq-q .arrow{color:var(--gold);font-size:20px;transition:transform .2s ease;flex-shrink:0;}
+  .faq-item.open .faq-q .arrow{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;}
+  .faq-a p{padding-bottom:22px;color:var(--text-muted);font-size:14.5px;max-width:680px;}
+
+  .contact{background:var(--bg-2);}
+  .contact-grid{display:grid;grid-template-columns:1fr;gap:36px;}
+  @media(min-width:1024px){ .contact-grid{grid-template-columns:0.85fr 1.15fr;gap:60px;} }
+  .contact-left p{color:var(--text-muted);margin-bottom:24px;max-width:420px;}
+  .info-card{background:#1f150e;border:1px solid var(--border-dim);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px;}
+  .info-card .label{font-size:11.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;}
+  .info-card .value{font-family:var(--font-display);font-size:19px;font-weight:600;}
+  .info-card a.value{color:var(--gold);}
+
+  form.quote-form{display:flex;flex-direction:column;gap:16px;}
+  .form-row{display:grid;grid-template-columns:1fr;gap:16px;}
+  @media(min-width:640px){ .form-row{grid-template-columns:1fr 1fr;} }
+  label{font-size:12.5px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:6px;display:block;}
+  input,select,textarea{width:100%;min-height:48px;background:#1f150e;border:1px solid var(--border-dim);border-radius:8px;color:var(--text-light);padding:0 14px;font-family:var(--font-body);font-size:15px;}
+  textarea{min-height:120px;padding:12px 14px;resize:vertical;}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;}
+  .success-msg{display:none;background:#1f150e;border:1px solid var(--gold);border-radius:var(--radius);padding:28px 24px;text-align:center;}
+  .success-msg.show{display:block;}
+  .success-msg h3{font-size:22px;color:var(--gold);margin-bottom:10px;}
+  .success-msg p{color:var(--text-muted);}
+
+  footer{background:var(--bg-2);border-top:1px solid var(--border-dim);padding:56px 0 26px;}
+  .footer-top{display:grid;grid-template-columns:1fr;gap:36px;margin-bottom:40px;}
+  @media(min-width:768px){ .footer-top{grid-template-columns:1.2fr 1fr 1fr;} }
+  .footer-brand{font-family:var(--font-display);font-size:24px;margin-bottom:14px;}
+  .footer-brand span{color:var(--gold);}
+  .footer-brand p{color:var(--text-muted);font-size:14px;max-width:300px;font-style:italic;font-family:var(--font-display);}
+  .footer-col h4{font-family:var(--font-body);font-size:13px;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:16px;color:var(--gold);}
+  .footer-col a, .footer-col p{display:block;color:var(--text-muted);font-size:14px;margin-bottom:10px;}
+  .footer-col a:hover{color:var(--text-light);}
+  .footer-bottom{border-top:1px solid var(--border-dim);padding-top:22px;color:var(--text-muted-dark);font-size:12.5px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="brand">Plava <span>Frajla</span></a>
+    <nav class="nav-links">
+      <a href="#menu">Meni</a>
+      <a href="#why">O restoranu</a>
+      <a href="#visit">Lokacija</a>
+      <a href="#contact">Kontakt</a>
+    </nav>
+    <a href="tel:+381216613675" class="btn btn-primary nav-cta">Rezervišite sto</a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Meni"><span></span></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <div class="wrap">
+    <a href="#menu">Meni</a>
+    <a href="#why">O restoranu</a>
+    <a href="#visit">Lokacija</a>
+    <a href="#contact">Kontakt</a>
+    <a href="tel:+381216613675" class="drawer-phone">021 661 3675</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-content">
+    <span class="badge">📍 Sutjeska 2, Novi Sad</span>
+    <h1>Ukusi Vojvodine,<br>iz <span>srca Novog Sada</span></h1>
+    <p class="sub">Plava Frajla neguje specijalitete vojvođanske kuhinje — od domaće sarme i gulaša do roštilja i slatkiša pravljenih po starim receptima.</p>
+    <div class="trust-row">
+      <span>Domaća vojvođanska kuhinja</span>
+      <span>Roštilj i pečenje</span>
+      <span>Rezervacije i dostava</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-primary">Rezervišite sto</a>
+      <a href="#menu" class="btn btn-ghost">Pogledajte meni</a>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Naš meni</span>
+      <h2 class="section-title">Izabrani specijaliteti</h2>
+      <p>Mali izbor iz našeg kompletnog menija — od predjela do poslastica, sve po tradicionalnim vojvođanskim receptima.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <h3>Predjela</h3>
+        <div class="menu-line"><span>Morovički tanjir (600g)</span><span class="price">1.830 RSD</span></div>
+        <div class="menu-line"><span>Vojvođanska zakuska (275g)</span><span class="price">1.360 RSD</span></div>
+        <div class="menu-line"><span>Pohovani sir (250g)</span><span class="price">730 RSD</span></div>
+      </div>
+      <div class="menu-card">
+        <h3>Supe i čorbe</h3>
+        <div class="menu-line"><span>Teleća čorba</span><span class="price">860 RSD</span></div>
+        <div class="menu-line"><span>Crvena kisela čorba</span><span class="price">680 RSD</span></div>
+        <div class="menu-line"><span>Pileća bela čorba</span><span class="price">680 RSD</span></div>
+      </div>
+      <div class="menu-card">
+        <h3>Glavna jela</h3>
+        <div class="menu-line"><span>Sarma</span><span class="price">1.470 RSD</span></div>
+        <div class="menu-line"><span>Gulaš</span><span class="price">1.630 RSD</span></div>
+        <div class="menu-line"><span>Perkelt</span><span class="price">1.530 RSD</span></div>
+      </div>
+      <div class="menu-card">
+        <h3>Sa roštilja</h3>
+        <div class="menu-line"><span>Karađorđeva šnicla (400g)</span><span class="price">1.690 RSD</span></div>
+        <div class="menu-line"><span>Ćevapčići (330g)</span><span class="price">1.490 RSD</span></div>
+        <div class="menu-line"><span>Biftek (330g)</span><span class="price">3.600 RSD</span></div>
+      </div>
+      <div class="menu-card">
+        <h3>Salate</h3>
+        <div class="menu-line"><span>Šopska salata</span><span class="price">500 RSD</span></div>
+        <div class="menu-line"><span>Srpska salata</span><span class="price">480 RSD</span></div>
+        <div class="menu-line"><span>Grčka salata</span><span class="price">580 RSD</span></div>
+      </div>
+      <div class="menu-card">
+        <h3>Poslastice</h3>
+        <div class="menu-line"><span>Baklava</span><span class="price">520 RSD</span></div>
+        <div class="menu-line"><span>Štrudla</span><span class="price">520 RSD</span></div>
+        <div class="menu-line"><span>Palacinke Nutella</span><span class="price">520 RSD</span></div>
+      </div>
+    </div>
+    <div class="menu-cta">
+      <a href="https://www.plavafrajla.rs/" target="_blank" rel="noopener" class="btn btn-primary">Pogledajte kompletan meni</a>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">O restoranu</span>
+      <h2 class="section-title">Ukus doma, u svakom tanjiru</h2>
+      <p>Trudimo se da svaki gost oseti gostoprimstvo vojvođanskog stola, bilo da svraćate na ručak ili proslavu.</p>
+    </div>
+    <div class="grid-benefits">
+      <div class="benefit"><h3>Autentična vojvođanska kuhinja</h3><p>Sarma, gulaš, perkelt i drugi specijaliteti pripremljeni po proverenim, tradicionalnim receptima.</p></div>
+      <div class="benefit"><h3>Bogat izbor sa roštilja</h3><p>Od ćevapčića do bifteka — širok izbor jela sa žara za ljubitelje mesa.</p></div>
+      <div class="benefit"><h3>Rezervacije i dostava</h3><p>Sto možete rezervisati unapred, a jela naručiti i za dostavu ili preuzimanje u lokalu.</p></div>
+      <div class="benefit"><h3>Prostor za veće grupe</h3><p>Rado ugostimo porodična okupljanja, proslave i poslovne ručkove.</p></div>
+      <div class="benefit"><h3>Domaće poslastice</h3><p>Štrudla, baklava i palačinke pripremaju se svežе, po kućnim receptima.</p></div>
+      <div class="benefit"><h3>Otvoreno svaki dan</h3><p>Radimo sedam dana u nedelji, sa produženim radnim vremenom petkom i subotom.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Posetite nas</span>
+      <h2 class="section-title">Sutjeska 2, Novi Sad</h2>
+    </div>
+    <div class="visit-card">
+      <span class="pin">📍</span>
+      <h3>Restoran Plava Frajla</h3>
+      <p class="addr">Sutjeska 2, 21000 Novi Sad</p>
+      <div class="hours-table">
+        <div><span>Ponedeljak – Četvrtak</span><span>09:00 – 22:00</span></div>
+        <div><span>Petak – Subota</span><span>09:00 – 23:00</span></div>
+        <div><span>Nedelja</span><span>09:00 – 21:30</span></div>
+      </div>
+      <div class="social-row">
+        <a href="https://www.facebook.com/plavafrajla/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/plavafrajla.restoran/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Utisci</span>
+      <h2 class="section-title">Šta kažu naši gosti</h2>
+      <p>Ilustrativni prikazi utisaka — zamenite stvarnim izjavama gostiju pre objavljivanja sajta.</p>
+    </div>
+    <div class="grid-3">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Sarma kao kod bake — retko gde se još ovako jede. Definitivno se vraćamo."</blockquote>
+        <div class="reviewer"><div class="avatar">MS</div><div><div class="name">M. Savić</div><div class="role">Gost, porodični ručak</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Rezervisali smo sto za veću grupu za rođendan i sve je prošlo besprekorno, hrana i usluga."</blockquote>
+        <div class="reviewer"><div class="avatar">DJ</div><div><div class="name">D. Jovanović</div><div class="role">Gost, proslava</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Karađorđeva šnicla je ogromna porcija i vredi svaki dinar. Poslastice su takođe odlične."</blockquote>
+        <div class="reviewer"><div class="avatar">VP</div><div><div class="name">V. Popović</div><div class="role">Gost, večera</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blog" id="blog">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Iz naše kuhinje</span>
+      <h2 class="section-title">Priče i recepti</h2>
+    </div>
+    <div class="grid-3">
+      <div class="blog-card">
+        <span class="blog-tag">Tradicija</span>
+        <h3>Zašto je sarma kraljica vojvođanskog stola</h3>
+        <p>Priča o receptu koji se generacijama prenosi u vojvođanskim domaćinstvima.</p>
+        <a href="#" class="read-more">Pročitajte više →</a>
+      </div>
+      <div class="blog-card">
+        <span class="blog-tag">Roštilj</span>
+        <h3>Karađorđeva šnicla: poreklo omiljenog jela</h3>
+        <p>Kako je nastalo jedno od najpoznatijih srpskih jela sa roštilja.</p>
+        <a href="#" class="read-more">Pročitajte više →</a>
+      </div>
+      <div class="blog-card">
+        <span class="blog-tag">Slatko</span>
+        <h3>Domaće poslastice koje vredi probati</h3>
+        <p>Od štrudle do baklave — vodič kroz naš izbor tradicionalnih slatkiša.</p>
+        <a href="#" class="read-more">Pročitajte više →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Česta pitanja</span>
+      <h2 class="section-title">FAQ</h2>
+    </div>
+    <div id="faqList">
+      <div class="faq-item open">
+        <button class="faq-q"><span>Da li primate rezervacije stola?</span><span class="arrow">+</span></button>
+        <div class="faq-a"><p>Da, rezervacije možete napraviti telefonom ili putem rezervacije na našem sajtu.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Da li nudite dostavu i preuzimanje?</span><span class="arrow">+</span></button>
+        <div class="faq-a"><p>Da, hranu možete naručiti za dostavu ili preuzimanje u lokalu putem online porudžbine na sajtu.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Da li imate vegetarijanske opcije?</span><span class="arrow">+</span></button>
+        <div class="faq-a"><p>Da, meni uključuje vegetarijanska jela poput rižota sa povrćem i vegetarijanskog tanjira.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Koje je radno vreme?</span><span class="arrow">+</span></button>
+        <div class="faq-a"><p>Radimo svakog dana: pon–čet 09–22h, pet–sub 09–23h, a nedeljom 09–21:30h.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Da li organizujete proslave i grupe?</span><span class="arrow">+</span></button>
+        <div class="faq-a"><p>Da, rado ugostimo porodična okupljanja, proslave i poslovne ručkove — javite nam se unapred za veće grupe.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Rezervacije</span>
+      <h2 class="section-title">Rezervišite svoj sto</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <p>Javite nam se sa datumom, vremenom i brojem gostiju — potvrdićemo rezervaciju u najkraćem roku.</p>
+        <div class="info-card">
+          <div class="label">Telefon</div>
+          <a href="tel:+381216613675" class="value">021 661 3675</a>
+        </div>
+        <div class="info-card">
+          <div class="label">Mobilni</div>
+          <a href="tel:+381656613675" class="value">065 661 3675</a>
+        </div>
+        <div class="info-card">
+          <div class="label">Adresa</div>
+          <div class="value">Sutjeska 2, Novi Sad</div>
+        </div>
+      </div>
+      <div>
+        <form class="quote-form" id="quoteForm">
+          <div class="form-row">
+            <div><label for="f-name">Ime i prezime</label><input id="f-name" type="text" required></div>
+            <div><label for="f-phone">Telefon</label><input id="f-phone" type="tel" required></div>
+          </div>
+          <div class="form-row">
+            <div><label for="f-date">Datum i vreme</label><input id="f-date" type="text" placeholder="npr. 12.7. u 20h" required></div>
+            <div><label for="f-guests">Broj gostiju</label><input id="f-guests" type="number" min="1" required></div>
+          </div>
+          <div><label for="f-msg">Napomena</label><textarea id="f-msg"></textarea></div>
+          <button type="submit" class="btn btn-primary btn-block">Pošaljite rezervaciju</button>
+        </form>
+        <div class="success-msg" id="successMsg">
+          <h3>Hvala vam!</h3>
+          <p>Vaš zahtev za rezervaciju je zaprimljen. Javićemo vam se u najkraćem roku.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Plava <span>Frajla</span></div>
+        <p>Ukusi Vojvodine, iz srca Novog Sada.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Kontakt</h4>
+        <p>021 661 3675</p>
+        <p>065 661 3675</p>
+        <p>Sutjeska 2, Novi Sad</p>
+      </div>
+      <div class="footer-col">
+        <h4>Brzi linkovi</h4>
+        <a href="#menu">Meni</a>
+        <a href="#why">O restoranu</a>
+        <a href="#visit">Lokacija</a>
+        <a href="#contact">Kontakt</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Plava Frajla. Sva prava zadržana. Novi Sad, Srbija.</div>
+  </div>
+</footer>
+
+<script>
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const drawer = document.getElementById('drawer');
+  hamburgerBtn.addEventListener('click', () => {
+    hamburgerBtn.classList.toggle('open');
+    drawer.classList.toggle('open');
+  });
+  drawer.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => { hamburgerBtn.classList.remove('open'); drawer.classList.remove('open'); });
+  });
+  document.addEventListener('click', (e) => {
+    if (!drawer.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+      hamburgerBtn.classList.remove('open'); drawer.classList.remove('open');
+    }
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId.length > 1) {
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          const top = target.getBoundingClientRect().top + window.pageYOffset - 70;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      }
+    });
+  });
+
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    if (item.classList.contains('open')) { a.style.maxHeight = a.scrollHeight + 'px'; }
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(other => {
+        other.classList.remove('open');
+        other.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if (!isOpen) { item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+    });
+  });
+
+  const quoteForm = document.getElementById('quoteForm');
+  const successMsg = document.getElementById('successMsg');
+  quoteForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    quoteForm.style.display = 'none';
+    successMsg.classList.add('show');
+  });
+</script>
+
+</body>
+</html>
